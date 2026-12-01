@@ -32,7 +32,7 @@ type gistFile struct {
 	Truncated bool   `json:"truncated"`
 }
 
-func remoteYAMLSourcesFromEnv(environ []string) map[string]remoteYAMLSource {
+func remoteYAMLSourcesFromEnv(environ []string) (map[string]remoteYAMLSource, error) {
 	values := make(map[string]string)
 	for _, variable := range environ {
 		name, value, ok := strings.Cut(variable, "=")
@@ -41,22 +41,44 @@ func remoteYAMLSourcesFromEnv(environ []string) map[string]remoteYAMLSource {
 		}
 	}
 
+	names := make([]string, 0, len(values))
+	for name := range values {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+
 	sources := make(map[string]remoteYAMLSource)
-	for name, location := range values {
-		if strings.HasSuffix(name, "_FILE") || strings.TrimSpace(location) == "" {
+	sourceNames := make(map[string]string)
+	for _, name := range names {
+		location := strings.TrimSpace(values[name])
+		if location == "" {
+			continue
+		}
+		if strings.HasSuffix(name, "_FILE") {
+			sourceName := strings.TrimSuffix(name, "_FILE")
+			if strings.TrimSpace(values[sourceName]) == "" {
+				return nil, fmt.Errorf("remote YAML file selector %q requires a non-empty %q setting; the _FILE suffix is reserved for Gist file selection", name, sourceName)
+			}
 			continue
 		}
 
 		dataName := strings.ToLower(strings.TrimPrefix(name, remoteYAMLEnvPrefix))
+		if previousName, exists := sourceNames[dataName]; exists {
+			return nil, fmt.Errorf("remote YAML environment variables %q and %q normalize to the same data name %q; rename one setting", previousName, name, dataName)
+		}
+		sourceNames[dataName] = name
 		sources[dataName] = remoteYAMLSource{
-			Location: strings.TrimSpace(location),
+			Location: location,
 			Filename: strings.TrimSpace(values[name+"_FILE"]),
 		}
 	}
-	return sources
+	return sources, nil
 }
 
 func (dl *DataLoader) loadRemoteYAML(ctx context.Context, additionalData map[string]any) error {
+	if dl.config.remoteYAMLErr != nil {
+		return dl.config.remoteYAMLErr
+	}
 	if dl.config.DisableDataFiles {
 		return nil
 	}

@@ -280,6 +280,8 @@ Then you can read this information by using the `.Data.links` key in your templa
 
 Set `READ_YAML_<NAME>` to load YAML from an HTTP or HTTPS URL, a Gist URL, or a bare Gist ID. The name is normalized to lowercase. For example, `READ_YAML_ARTICLES` exposes its document as `.Data.articles`, and `READ_YAML_MY_LINKS` uses `.Data.my_links`.
 
+Names that differ only by letter case conflict because they normalize to the same lowercase name. For example, setting both `READ_YAML_ARTICLES` and `READ_YAML_articles` stops generation with a configuration error. A name cannot end in `_FILE`; that suffix is reserved for Gist file selection. Every `READ_YAML_<NAME>_FILE` selector requires a non-empty `READ_YAML_<NAME>` setting, and an orphan selector stops generation with a configuration error.
+
 Remote documents share `.Data` with local YAML files and can contain any YAML structure. Generation stops if a remote name matches an existing local data name; the local value is not replaced. Setting `DISABLE_DATA_FILES=true` disables both local and remote YAML.
 
 For example, this setting downloads YAML from a web page:

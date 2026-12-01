@@ -64,10 +64,15 @@ type Config struct {
 	GitHubToken      string
 	githubAPIBaseURL string
 	remoteYAML       map[string]remoteYAMLSource
+	remoteYAMLErr    error
 }
 
 // Validate validates the configuration values
 func (c Config) Validate() error {
+	if c.remoteYAMLErr != nil {
+		return c.remoteYAMLErr
+	}
+
 	if c.Username == "" {
 		return ConfigError{Field: "Username", Value: c.Username, Err: errors.New("cannot be empty")}
 	}
@@ -101,6 +106,7 @@ func (c Config) Validate() error {
 
 // LoadConfig loads configuration from environment variables
 func LoadConfig() Config {
+	remoteYAML, remoteYAMLErr := remoteYAMLSourcesFromEnv(os.Environ())
 	return Config{
 		Username:         envdefault("GITHUB_USERNAME", "patrickdappollonio"),
 		RSSFeed:          envdefault("RSS_FEED", "https://www.patrickdap.com/index.xml"),
@@ -115,7 +121,8 @@ func LoadConfig() Config {
 		DisableDataFiles: envbooldefault("DISABLE_DATA_FILES", false),
 		GitHubToken:      os.Getenv("GITHUB_TOKEN"),
 		githubAPIBaseURL: defaultGitHubAPIBaseURL,
-		remoteYAML:       remoteYAMLSourcesFromEnv(os.Environ()),
+		remoteYAML:       remoteYAML,
+		remoteYAMLErr:    remoteYAMLErr,
 	}
 }
 

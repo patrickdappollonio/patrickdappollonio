@@ -124,6 +124,72 @@ func TestRemoteYAMLLocalNameCollision(t *testing.T) {
 	}
 }
 
+func TestRemoteYAMLEnvironmentErrors(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte("title: remote"))
+	}))
+	t.Cleanup(server.Close)
+
+	tests := []struct {
+		name         string
+		settings     map[string]string
+		wantErrTexts []string
+	}{
+		{
+			name: "duplicate normalized names",
+			settings: map[string]string{
+				"READ_YAML_ARTICLES": server.URL + "/uppercase.yaml",
+				"READ_YAML_articles": server.URL + "/lowercase.yaml",
+			},
+			wantErrTexts: []string{"READ_YAML_ARTICLES", "READ_YAML_articles", "articles"},
+		},
+		{
+			name: "orphan file selector",
+			settings: map[string]string{
+				"READ_YAML_ARTICLES_FILE": "articles.yaml",
+			},
+			wantErrTexts: []string{"READ_YAML_ARTICLES_FILE", "requires", "READ_YAML_ARTICLES"},
+		},
+		{
+			name: "reserved source suffix",
+			settings: map[string]string{
+				"READ_YAML_CONFIG_FILE": server.URL + "/config.yaml",
+			},
+			wantErrTexts: []string{"READ_YAML_CONFIG_FILE", "_FILE", "reserved"},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			clearRemoteYAMLEnvironment(t)
+			for name, value := range tc.settings {
+				t.Setenv(name, value)
+			}
+
+			_, err := LoadAndValidateConfig()
+			if err == nil {
+				t.Fatal("LoadAndValidateConfig() returned nil error, want invalid remote YAML environment")
+			}
+			for _, want := range tc.wantErrTexts {
+				if !strings.Contains(err.Error(), want) {
+					t.Errorf("LoadAndValidateConfig() error = %q, want text %q", err, want)
+				}
+			}
+
+			loader := NewDataLoader(LoadConfig(), NewGitHubAPIClient(""))
+			err = loader.loadRemoteYAML(t.Context(), make(map[string]any))
+			if err == nil {
+				t.Fatal("loadRemoteYAML() returned nil error, want stored configuration error")
+			}
+			for _, want := range tc.wantErrTexts {
+				if !strings.Contains(err.Error(), want) {
+					t.Errorf("loadRemoteYAML() error = %q, want text %q", err, want)
+				}
+			}
+		})
+	}
+}
+
 func TestGistYAMLSourceSelection(t *testing.T) {
 	tests := []struct {
 		name     string
