@@ -62,6 +62,8 @@ type Config struct {
 	DisableStars     bool
 	DisableDataFiles bool
 	GitHubToken      string
+	githubAPIBaseURL string
+	remoteYAML       map[string]remoteYAMLSource
 }
 
 // Validate validates the configuration values
@@ -112,6 +114,8 @@ func LoadConfig() Config {
 		DisableStars:     envbooldefault("DISABLE_STARRED_REPOS", false),
 		DisableDataFiles: envbooldefault("DISABLE_DATA_FILES", false),
 		GitHubToken:      os.Getenv("GITHUB_TOKEN"),
+		githubAPIBaseURL: defaultGitHubAPIBaseURL,
+		remoteYAML:       remoteYAMLSourcesFromEnv(os.Environ()),
 	}
 }
 
@@ -190,7 +194,7 @@ func (dl *DataLoader) LoadAdditionalData() (map[string]any, error) {
 	return additionalData, nil
 }
 
-// LoadAllData loads all data from GitHub API, RSS feeds, and local files
+// LoadAllData loads data from GitHub, RSS feeds, and YAML sources.
 func (dl *DataLoader) LoadAllData(ctx context.Context) (*TemplateData, error) {
 	var (
 		eg           = errgroup.Group{}
@@ -203,6 +207,9 @@ func (dl *DataLoader) LoadAllData(ctx context.Context) (*TemplateData, error) {
 	// Load additional data files
 	additionalData, err := dl.LoadAdditionalData()
 	if err != nil {
+		return nil, err
+	}
+	if err := dl.loadRemoteYAML(ctx, additionalData); err != nil {
 		return nil, err
 	}
 
