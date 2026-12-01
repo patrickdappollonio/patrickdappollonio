@@ -28,6 +28,7 @@ jobs:
           MAX_PULL_REQUESTS: 20
           MAX_STARRED_REPOS: 30
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISABLE_RSS: true
 
       - name: Dry-run goreleaser application
         uses: goreleaser/goreleaser-action@v7
