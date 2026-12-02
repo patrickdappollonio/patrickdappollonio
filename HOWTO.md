@@ -162,7 +162,7 @@ Like any Go template, all the information available to the template is stored un
 | `.ContributedOrgs` | `[]string`               | A list of organizations where the user has contributed code by sending Pull Requests to it, up to the maximum number specified in the configuration |
 | `.StarredRepos`    | `[]StarredRepo`          | A list of starred repositories by the user, up to the maximum number specified in the configuration                                                 |
 | `.Articles`        | `[]Article`              | A list of articles from the RSS feed, up to the maximum number specified in the configuration                                                       |
-| `.Data`            | `map[string]interface{}` | A map of string to any, containing all the data files loaded into the application                                                                   |
+| `.Data`            | `map[string]interface{}` | A map of string to any, containing the local data files and remote YAML documents loaded into the application                                       |
 
 
 The `PullRequest` struct has the following fields:
@@ -284,7 +284,7 @@ A `READ_YAML_<NAME>` or `READ_YAML_<NAME>_FILE` variable with an empty value is 
 
 Names that differ only by letter case conflict because they normalize to the same lowercase name. For example, setting both `READ_YAML_ARTICLES` and `READ_YAML_articles` stops generation with a configuration error. A name cannot end in `_FILE`; that suffix is reserved for Gist file selection. Every `READ_YAML_<NAME>_FILE` selector requires a non-empty `READ_YAML_<NAME>` setting, and an orphan selector stops generation with a configuration error.
 
-Remote documents share `.Data` with local YAML files and can contain any YAML structure. Generation stops if a remote name matches an existing local data name; the local value is not replaced. Setting `DISABLE_DATA_FILES=true` disables both local and remote YAML.
+Remote documents share `.Data` with local YAML files and can contain any YAML structure. Generation stops if a remote name matches an existing local data name; the local value is not replaced. Setting `DISABLE_DATA_FILES=true` disables both local and remote YAML, including the checks on `READ_YAML_*` variables described above.
 
 For example, this setting downloads YAML from a web page:
 
@@ -310,7 +310,7 @@ A template can read the document with:
 
 An unquoted YAML timestamp such as `published_at` above is decoded as a time value, not as text. Pass it to `formatDate` or `formatDateTime` to display it.
 
-The response is decoded as YAML regardless of its `Content-Type`. A non-success HTTP status, malformed YAML, or an empty document stops generation; malformed YAML errors include `cannot decode yaml`. Each source must answer within 30 seconds and its document cannot exceed 10 MiB. Error messages identify a source by its data name and never repeat its URL.
+The response is decoded as YAML regardless of its `Content-Type`. A non-success HTTP status, malformed YAML, or an empty document stops generation; malformed YAML errors include `cannot decode yaml`. Each source must answer within 30 seconds and its document cannot exceed 10 MiB. Error messages identify a source by its data name instead of the URL you configured, so a credential in that URL is not printed; a network failure can still name the host.
 
 For a public or secret Gist, use either its bare ID or a URL such as `https://gist.github.com/<owner>/<gist-id>`. A Gist ID contains only hexadecimal characters; any other value without a scheme is rejected. A secret Gist is readable by anyone who knows its ID, so it is not suitable for private data.
 
