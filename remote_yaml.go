@@ -1,14 +1,16 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"net/url"
 	"regexp"
-	"sort"
+	"slices"
 	"strings"
 	"time"
 
@@ -51,21 +53,13 @@ func remoteYAMLSourcesFromEnv(environ []string) (map[string]remoteYAMLSource, er
 		}
 	}
 
-	names := make([]string, 0, len(values))
-	for name := range values {
-		names = append(names, name)
-	}
-	sort.Strings(names)
-
 	sources := make(map[string]remoteYAMLSource)
-	sourceNames := make(map[string]string)
-	for _, name := range names {
+	for _, name := range slices.Sorted(maps.Keys(values)) {
 		value := strings.TrimSpace(values[name])
 		if value == "" {
 			continue
 		}
-		if strings.HasSuffix(name, "_FILE") {
-			sourceName := strings.TrimSuffix(name, "_FILE")
+		if sourceName, isSelector := strings.CutSuffix(name, "_FILE"); isSelector {
 			if strings.TrimSpace(values[sourceName]) == "" {
 				return nil, fmt.Errorf("remote YAML file selector %q requires a non-empty %q setting; the _FILE suffix is reserved for Gist file selection", name, sourceName)
 			}
@@ -73,10 +67,9 @@ func remoteYAMLSourcesFromEnv(environ []string) (map[string]remoteYAMLSource, er
 		}
 
 		dataName := strings.ToLower(strings.TrimPrefix(name, remoteYAMLEnvPrefix))
-		if previousName, exists := sourceNames[dataName]; exists {
-			return nil, fmt.Errorf("remote YAML environment variables %q and %q normalize to the same data name %q; rename one setting", previousName, name, dataName)
+		if previous, exists := sources[dataName]; exists {
+			return nil, fmt.Errorf("remote YAML environment variables %q and %q normalize to the same data name %q; rename one setting", previous.EnvName, name, dataName)
 		}
-		sourceNames[dataName] = name
 		sources[dataName] = remoteYAMLSource{
 			EnvName:  name,
 			Location: value,
@@ -91,11 +84,7 @@ func (dl *DataLoader) loadRemoteYAML(ctx context.Context, additionalData map[str
 		return nil
 	}
 
-	names := make([]string, 0, len(dl.config.remoteYAML))
-	for name := range dl.config.remoteYAML {
-		names = append(names, name)
-	}
-	sort.Strings(names)
+	names := slices.Sorted(maps.Keys(dl.config.remoteYAML))
 
 	for _, name := range names {
 		if _, exists := additionalData[name]; exists {
@@ -114,11 +103,7 @@ func (dl *DataLoader) loadRemoteYAML(ctx context.Context, additionalData map[str
 }
 
 func (dl *DataLoader) loadRemoteYAMLSource(ctx context.Context, source remoteYAMLSource) (any, error) {
-	timeout := dl.config.yamlTimeout
-	if timeout <= 0 {
-		timeout = defaultRemoteYAMLTimeout
-	}
-	ctx, cancel := context.WithTimeout(ctx, timeout)
+	ctx, cancel := context.WithTimeout(ctx, cmp.Or(dl.config.yamlTimeout, defaultRemoteYAMLTimeout))
 	defer cancel()
 
 	gistID, isGist, err := parseGistLocation(source.Location)
@@ -177,10 +162,7 @@ func parseGistLocation(location string) (string, bool, error) {
 }
 
 func (dl *DataLoader) fetchGistYAML(ctx context.Context, source remoteYAMLSource, gistID string) ([]byte, error) {
-	baseURL := dl.config.githubAPIBaseURL
-	if baseURL == "" {
-		baseURL = defaultGitHubAPIBaseURL
-	}
+	baseURL := cmp.Or(dl.config.githubAPIBaseURL, defaultGitHubAPIBaseURL)
 
 	var gist gistResponse
 	endpoint := strings.TrimRight(baseURL, "/") + "/gists/" + url.PathEscape(gistID)
