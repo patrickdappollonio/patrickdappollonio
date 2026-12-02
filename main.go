@@ -65,11 +65,12 @@ type Config struct {
 	githubAPIBaseURL string
 	remoteYAML       map[string]remoteYAMLSource
 	remoteYAMLErr    error
+	yamlTimeout      time.Duration
 }
 
 // Validate validates the configuration values
 func (c Config) Validate() error {
-	if c.remoteYAMLErr != nil {
+	if !c.DisableDataFiles && c.remoteYAMLErr != nil {
 		return c.remoteYAMLErr
 	}
 

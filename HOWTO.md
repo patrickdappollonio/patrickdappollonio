@@ -280,6 +280,8 @@ Then you can read this information by using the `.Data.links` key in your templa
 
 Set `READ_YAML_<NAME>` to load YAML from an HTTP or HTTPS URL, a Gist URL, or a bare Gist ID. The name is normalized to lowercase. For example, `READ_YAML_ARTICLES` exposes its document as `.Data.articles`, and `READ_YAML_MY_LINKS` uses `.Data.my_links`.
 
+A `READ_YAML_<NAME>` or `READ_YAML_<NAME>_FILE` variable with an empty value is ignored.
+
 Names that differ only by letter case conflict because they normalize to the same lowercase name. For example, setting both `READ_YAML_ARTICLES` and `READ_YAML_articles` stops generation with a configuration error. A name cannot end in `_FILE`; that suffix is reserved for Gist file selection. Every `READ_YAML_<NAME>_FILE` selector requires a non-empty `READ_YAML_<NAME>` setting, and an orphan selector stops generation with a configuration error.
 
 Remote documents share `.Data` with local YAML files and can contain any YAML structure. Generation stops if a remote name matches an existing local data name; the local value is not replaced. Setting `DISABLE_DATA_FILES=true` disables both local and remote YAML.
@@ -294,23 +296,23 @@ Given this response:
 
 ```yaml
 - title: Example article
-  url: https://example.com/article
-  tags:
-    - example
-    - documentation
+  url: https://example.com/post/example-article/
+  published_at: 2026-04-13T00:16:37.000Z
 ```
 
 A template can read the document with:
 
 ```handlebars
-{{ range .Data.articles }}
-- [{{ .title }}]({{ .url }}) ({{ index .tags 0 }})
+{{ range (take 5 .Data.articles) }}
+- [{{ .title }}]({{ .url }}) (published on {{ .published_at | formatDate }})
 {{ end }}
 ```
 
-The response is decoded as YAML regardless of its `Content-Type`. A non-success HTTP status or malformed YAML stops generation; malformed YAML errors include `cannot decode yaml`.
+An unquoted YAML timestamp such as `published_at` above is decoded as a time value, not as text. Pass it to `formatDate` or `formatDateTime` to display it.
 
-For a public or secret Gist, use either its bare ID or a URL such as `https://gist.github.com/<owner>/<gist-id>`. A secret Gist is readable by anyone who knows its ID, so it is not suitable for private data.
+The response is decoded as YAML regardless of its `Content-Type`. A non-success HTTP status, malformed YAML, or an empty document stops generation; malformed YAML errors include `cannot decode yaml`. Each source must answer within 30 seconds and its document cannot exceed 10 MiB. Error messages identify a source by its data name and never repeat its URL.
+
+For a public or secret Gist, use either its bare ID or a URL such as `https://gist.github.com/<owner>/<gist-id>`. A Gist ID contains only hexadecimal characters; any other value without a scheme is rejected. A secret Gist is readable by anyone who knows its ID, so it is not suitable for private data.
 
 A Gist with one file uses that file automatically. For a Gist with multiple files, select the exact filename with `READ_YAML_<NAME>_FILE`:
 

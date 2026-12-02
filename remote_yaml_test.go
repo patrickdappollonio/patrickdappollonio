@@ -1,7 +1,9 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -9,6 +11,7 @@ import (
 	"strings"
 	"testing"
 	"text/template"
+	"time"
 )
 
 func TestRemoteYAMLNamedDataExposure(t *testing.T) {
@@ -59,34 +62,146 @@ func TestRemoteYAMLNamedDataExposure(t *testing.T) {
 func TestRemoteYAMLErrors(t *testing.T) {
 	tests := []struct {
 		name        string
-		status      int
-		body        string
+		handler     http.HandlerFunc
+		source      func(serverURL string) remoteYAMLSource
+		timeout     time.Duration
 		wantErrText string
+		wantErr     error
+		wantAbsent  string
 	}{
 		{
-			name:        "malformed YAML",
-			status:      http.StatusOK,
-			body:        "title: [",
+			name: "malformed YAML",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				_, _ = w.Write([]byte("title: ["))
+			},
 			wantErrText: "cannot decode yaml",
+			wantErr:     ErrDataFileInvalid,
 		},
 		{
-			name:        "non-success HTTP status",
-			status:      http.StatusServiceUnavailable,
-			body:        "title: unavailable",
+			name: "non-success HTTP status",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				w.WriteHeader(http.StatusServiceUnavailable)
+				_, _ = w.Write([]byte("title: unavailable"))
+			},
 			wantErrText: "503",
+		},
+		{
+			name:        "empty document",
+			handler:     func(w http.ResponseWriter, r *http.Request) {},
+			wantErrText: "empty",
+		},
+		{
+			name: "document over the size limit",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				_, _ = w.Write([]byte("title: "))
+				_, _ = w.Write([]byte(strings.Repeat("a", 10<<20)))
+			},
+			wantErrText: "exceeds",
+		},
+		{
+			name: "server that never answers",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				<-r.Context().Done()
+			},
+			timeout: 50 * time.Millisecond,
+			wantErr: context.DeadlineExceeded,
+		},
+		{
+			name: "credentials in the URL stay out of the error",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				w.WriteHeader(http.StatusServiceUnavailable)
+			},
+			source: func(serverURL string) remoteYAMLSource {
+				return remoteYAMLSource{Location: strings.Replace(serverURL, "http://", "http://user:s3cr3t@", 1) + "/a.yaml?token=t0k3n"}
+			},
+			wantErrText: "503",
+			wantAbsent:  "s3cr3t",
+		},
+		{
+			name: "unparseable URL stays out of the error",
+			source: func(string) remoteYAMLSource {
+				return remoteYAMLSource{Location: "http://example.com:s3cr3t/a.yaml"}
+			},
+			wantErrText: "articles",
+			wantAbsent:  "s3cr3t",
+		},
+		{
+			name: "hostname without a scheme is not a Gist ID",
+			source: func(string) remoteYAMLSource {
+				return remoteYAMLSource{Location: "example.com"}
+			},
+			wantErrText: "bare Gist ID",
+		},
+		{
+			name: "Gist URL without a Gist ID",
+			source: func(string) remoteYAMLSource {
+				return remoteYAMLSource{Location: "https://gist.github.com/octocat"}
+			},
+			wantErrText: "invalid Gist URL",
+		},
+		{
+			name:    "Gist not found",
+			handler: http.NotFound,
+			source: func(string) remoteYAMLSource {
+				return remoteYAMLSource{Location: "abc123"}
+			},
+			wantErr: ErrAPIRequest,
+		},
+		{
+			name: "selected file missing from the Gist",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				writeGistResponse(t, w, map[string]any{
+					"README.md": map[string]any{"content": "notes"},
+				})
+			},
+			source: func(string) remoteYAMLSource {
+				return remoteYAMLSource{Location: "abc123", Filename: "index.yaml"}
+			},
+			wantErrText: "does not contain file",
+		},
+		{
+			name: "Gist without files",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				writeGistResponse(t, w, map[string]any{})
+			},
+			source: func(string) remoteYAMLSource {
+				return remoteYAMLSource{Location: "abc123"}
+			},
+			wantErrText: "has no files",
+		},
+		{
+			name: "truncated Gist file without a raw URL",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				writeGistResponse(t, w, map[string]any{
+					"index.yaml": map[string]any{"content": "title: cut", "truncated": true},
+				})
+			},
+			source: func(string) remoteYAMLSource {
+				return remoteYAMLSource{Location: "abc123"}
+			},
+			wantErrText: "truncated",
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				w.WriteHeader(tc.status)
-				_, _ = w.Write([]byte(tc.body))
-			}))
+			handler := tc.handler
+			if handler == nil {
+				handler = func(w http.ResponseWriter, r *http.Request) {
+					t.Errorf("unexpected request to %s", r.URL.Path)
+				}
+			}
+			server := httptest.NewServer(handler)
 			t.Cleanup(server.Close)
-			loader := remoteYAMLTestLoader("", map[string]remoteYAMLSource{
-				"articles": {Location: server.URL},
-			})
+			source := remoteYAMLSource{Location: server.URL}
+			if tc.source != nil {
+				source = tc.source(server.URL)
+			}
+			loader := remoteYAMLTestLoader(server.URL, map[string]remoteYAMLSource{"articles": source})
+			loader.config.yamlTimeout = tc.timeout
 			data := make(map[string]any)
 
 			err := loader.loadRemoteYAML(t.Context(), data)
@@ -96,6 +211,15 @@ func TestRemoteYAMLErrors(t *testing.T) {
 			}
 			if !strings.Contains(err.Error(), tc.wantErrText) {
 				t.Errorf("loadRemoteYAML() error = %q, want text %q", err, tc.wantErrText)
+			}
+			if tc.wantErr != nil && !errors.Is(err, tc.wantErr) {
+				t.Errorf("loadRemoteYAML() error = %v, want %v", err, tc.wantErr)
+			}
+			if tc.wantAbsent != "" && strings.Contains(err.Error(), tc.wantAbsent) {
+				t.Errorf("loadRemoteYAML() error = %q, want no %q", err, tc.wantAbsent)
+			}
+			if _, exists := data["articles"]; exists {
+				t.Errorf("loadRemoteYAML() stored articles = %#v, want nothing stored", data["articles"])
 			}
 		})
 	}
@@ -176,17 +300,36 @@ func TestRemoteYAMLEnvironmentErrors(t *testing.T) {
 				}
 			}
 
-			loader := NewDataLoader(LoadConfig(), NewGitHubAPIClient(""))
-			err = loader.loadRemoteYAML(t.Context(), make(map[string]any))
-			if err == nil {
-				t.Fatal("loadRemoteYAML() returned nil error, want stored configuration error")
-			}
-			for _, want := range tc.wantErrTexts {
-				if !strings.Contains(err.Error(), want) {
-					t.Errorf("loadRemoteYAML() error = %q, want text %q", err, want)
-				}
+			t.Setenv("DISABLE_DATA_FILES", "true")
+			if _, err := LoadAndValidateConfig(); err != nil {
+				t.Errorf("LoadAndValidateConfig() with data files disabled returned unexpected error: %v", err)
 			}
 		})
+	}
+}
+
+func TestRemoteYAMLDisabledDataFiles(t *testing.T) {
+	requests := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests++
+	}))
+	t.Cleanup(server.Close)
+	loader := remoteYAMLTestLoader("", map[string]remoteYAMLSource{
+		"articles": {Location: server.URL},
+	})
+	loader.config.DisableDataFiles = true
+	data := make(map[string]any)
+
+	err := loader.loadRemoteYAML(t.Context(), data)
+
+	if err != nil {
+		t.Fatalf("loadRemoteYAML() returned unexpected error: %v", err)
+	}
+	if requests != 0 {
+		t.Errorf("loadRemoteYAML() made %d requests with data files disabled, want 0", requests)
+	}
+	if len(data) != 0 {
+		t.Errorf("loadRemoteYAML() data = %#v, want empty", data)
 	}
 }
 
@@ -207,6 +350,9 @@ func TestGistYAMLSourceSelection(t *testing.T) {
 					http.NotFound(w, r)
 					return
 				}
+				if got, want := r.Header.Get("Authorization"), "Bearer test-token"; got != want {
+					t.Errorf("Gist API Authorization header = %q, want %q", got, want)
+				}
 				w.Header().Set("Content-Type", "application/json")
 				writeGistResponse(t, w, map[string]any{
 					"articles.yaml": map[string]any{"content": "title: from Gist"},
@@ -216,6 +362,7 @@ func TestGistYAMLSourceSelection(t *testing.T) {
 			loader := remoteYAMLTestLoader(server.URL, map[string]remoteYAMLSource{
 				"articles": {Location: tc.location},
 			})
+			loader.client = NewGitHubAPIClient("test-token")
 			data := make(map[string]any)
 
 			err := loader.loadRemoteYAML(t.Context(), data)
@@ -234,18 +381,33 @@ func TestGistYAMLSourceSelection(t *testing.T) {
 func TestGistYAMLFileSelection(t *testing.T) {
 	tests := []struct {
 		name        string
+		envName     string
+		dataName    string
 		filename    string
 		want        map[string]any
 		wantErrText string
+		wantSetting string
 	}{
 		{
 			name:     "selected file",
+			envName:  "READ_YAML_ARTICLES",
+			dataName: "articles",
 			filename: "second.yaml",
 			want:     map[string]any{"selected": true},
 		},
 		{
 			name:        "ambiguous files",
+			envName:     "READ_YAML_ARTICLES",
+			dataName:    "articles",
 			wantErrText: "multiple files",
+			wantSetting: "READ_YAML_ARTICLES_FILE",
+		},
+		{
+			name:        "ambiguous files for a lowercase setting",
+			envName:     "READ_YAML_my_links",
+			dataName:    "my_links",
+			wantErrText: "multiple files",
+			wantSetting: "READ_YAML_my_links_FILE",
 		},
 	}
 
@@ -260,8 +422,8 @@ func TestGistYAMLFileSelection(t *testing.T) {
 			}))
 			t.Cleanup(server.Close)
 			clearRemoteYAMLEnvironment(t)
-			t.Setenv("READ_YAML_ARTICLES", "abc123")
-			t.Setenv("READ_YAML_ARTICLES_FILE", tc.filename)
+			t.Setenv(tc.envName, "abc123")
+			t.Setenv(tc.envName+"_FILE", tc.filename)
 			config := LoadConfig()
 			config.githubAPIBaseURL = server.URL
 			loader := NewDataLoader(config, NewGitHubAPIClient(""))
@@ -273,18 +435,55 @@ func TestGistYAMLFileSelection(t *testing.T) {
 				if err == nil {
 					t.Fatal("loadRemoteYAML() returned nil error, want multi-file ambiguity")
 				}
-				if !strings.Contains(err.Error(), tc.wantErrText) || !strings.Contains(err.Error(), "READ_YAML_ARTICLES_FILE") {
-					t.Errorf("loadRemoteYAML() error = %q, want %q and file-setting guidance", err, tc.wantErrText)
+				if !strings.Contains(err.Error(), tc.wantErrText) || !strings.Contains(err.Error(), tc.wantSetting) {
+					t.Errorf("loadRemoteYAML() error = %q, want %q and setting %q", err, tc.wantErrText, tc.wantSetting)
 				}
 				return
 			}
 			if err != nil {
 				t.Fatalf("loadRemoteYAML() returned unexpected error: %v", err)
 			}
-			if got := data["articles"]; !reflect.DeepEqual(got, tc.want) {
+			if got := data[tc.dataName]; !reflect.DeepEqual(got, tc.want) {
 				t.Errorf("loadRemoteYAML() document = %#v, want %#v", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestGistYAMLArticleIndexRendering(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		writeGistResponse(t, w, map[string]any{
+			"README.md": map[string]any{"content": "notes"},
+			"index.yaml": map[string]any{"content": `- title: Newest post
+  url: https://www.patrickdap.com/post/newest/
+  published_at: 2026-04-13T00:16:37.000Z
+- title: Older post
+  url: https://www.patrickdap.com/post/older/
+  published_at: 2023-09-23T14:20:41.000Z
+`},
+		})
+	}))
+	t.Cleanup(server.Close)
+	loader := remoteYAMLTestLoader(server.URL, map[string]remoteYAMLSource{
+		"articles": {Location: "abc123", Filename: "index.yaml"},
+	})
+	data := make(map[string]any)
+	tmpl := template.Must(template.New("articles").Funcs(TemplateFunctions()).Parse(
+		`{{ range (take 1 .Data.articles) }}* [{{ .title }}]({{ .url }}?ref=github-profile) *(published on {{ .published_at | formatDate }})*{{ end }}`,
+	))
+
+	if err := loader.loadRemoteYAML(t.Context(), data); err != nil {
+		t.Fatalf("loadRemoteYAML() returned unexpected error: %v", err)
+	}
+	output, err := executeTemplate(tmpl, &TemplateData{Data: data})
+
+	if err != nil {
+		t.Fatalf("executeTemplate() returned unexpected error: %v", err)
+	}
+	want := "* [Newest post](https://www.patrickdap.com/post/newest/?ref=github-profile) *(published on April 13, 2026)*\n"
+	if got := string(output); got != want {
+		t.Errorf("executeTemplate() = %q, want %q", got, want)
 	}
 }
 

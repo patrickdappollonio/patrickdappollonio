@@ -2,22 +2,32 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
+	"regexp"
 	"sort"
 	"strings"
+	"time"
 
 	"gopkg.in/yaml.v3"
 )
 
 const (
-	defaultGitHubAPIBaseURL = "https://api.github.com"
-	remoteYAMLEnvPrefix     = "READ_YAML_"
+	defaultGitHubAPIBaseURL  = "https://api.github.com"
+	remoteYAMLEnvPrefix      = "READ_YAML_"
+	defaultRemoteYAMLTimeout = 30 * time.Second
+	remoteYAMLMaxBytes       = 10 << 20
 )
 
+var gistIDPattern = regexp.MustCompile(`^[0-9a-fA-F]+$`)
+
+// remoteYAMLSource is one READ_YAML_<NAME> setting. Location can hold
+// credentials, so it never appears in an error message.
 type remoteYAMLSource struct {
+	EnvName  string
 	Location string
 	Filename string
 }
@@ -68,6 +78,7 @@ func remoteYAMLSourcesFromEnv(environ []string) (map[string]remoteYAMLSource, er
 		}
 		sourceNames[dataName] = name
 		sources[dataName] = remoteYAMLSource{
+			EnvName:  name,
 			Location: location,
 			Filename: strings.TrimSpace(values[name+"_FILE"]),
 		}
@@ -76,9 +87,6 @@ func remoteYAMLSourcesFromEnv(environ []string) (map[string]remoteYAMLSource, er
 }
 
 func (dl *DataLoader) loadRemoteYAML(ctx context.Context, additionalData map[string]any) error {
-	if dl.config.remoteYAMLErr != nil {
-		return dl.config.remoteYAMLErr
-	}
 	if dl.config.DisableDataFiles {
 		return nil
 	}
@@ -96,62 +104,79 @@ func (dl *DataLoader) loadRemoteYAML(ctx context.Context, additionalData map[str
 	}
 
 	for _, name := range names {
-		source := dl.config.remoteYAML[name]
-		gistID, isGist, err := parseGistLocation(source.Location)
-		if err != nil {
-			return err
-		}
-
-		var contents []byte
-		if isGist {
-			contents, err = dl.fetchGistYAML(ctx, name, gistID, source.Filename)
-		} else {
-			contents, err = dl.fetchRemoteYAML(ctx, source.Location)
-		}
+		document, err := dl.loadRemoteYAMLSource(ctx, dl.config.remoteYAML[name])
 		if err != nil {
 			return fmt.Errorf("failed to load remote YAML data %q: %w", name, err)
-		}
-
-		var document any
-		if err := yaml.Unmarshal(contents, &document); err != nil {
-			return fmt.Errorf("cannot decode yaml for remote data %q: %w", name, err)
 		}
 		additionalData[name] = document
 	}
 	return nil
 }
 
+func (dl *DataLoader) loadRemoteYAMLSource(ctx context.Context, source remoteYAMLSource) (any, error) {
+	timeout := dl.config.yamlTimeout
+	if timeout <= 0 {
+		timeout = defaultRemoteYAMLTimeout
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+
+	gistID, isGist, err := parseGistLocation(source.Location)
+	if err != nil {
+		return nil, err
+	}
+
+	var contents []byte
+	if isGist {
+		contents, err = dl.fetchGistYAML(ctx, source, gistID)
+	} else {
+		contents, err = dl.fetchRemoteYAML(ctx, source.Location)
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	var document any
+	if err := yaml.Unmarshal(contents, &document); err != nil {
+		return nil, fmt.Errorf("cannot decode yaml: %w: %w", ErrDataFileInvalid, err)
+	}
+	if document == nil {
+		return nil, errors.New("remote YAML document is empty")
+	}
+	return document, nil
+}
+
 func parseGistLocation(location string) (string, bool, error) {
 	parsed, err := url.Parse(location)
 	if err != nil {
-		return "", false, fmt.Errorf("invalid remote YAML location %q: %w", location, err)
+		return "", false, errors.New("remote YAML location is not a valid URL")
 	}
 
 	if parsed.Scheme == "" {
-		if location == "" || strings.ContainsAny(location, "/\\?# \t\r\n") {
-			return "", false, fmt.Errorf("remote YAML source %q must be an HTTP/HTTPS URL, Gist URL, or bare Gist ID", location)
+		if !gistIDPattern.MatchString(location) {
+			return "", false, errors.New("remote YAML source must be an HTTP/HTTPS URL, Gist URL, or bare Gist ID")
 		}
 		return location, true, nil
 	}
 	if parsed.Scheme != "http" && parsed.Scheme != "https" {
-		return "", false, fmt.Errorf("remote YAML URL %q must use HTTP or HTTPS", location)
+		return "", false, errors.New("remote YAML URL must use HTTP or HTTPS")
 	}
 	if parsed.Host == "" {
-		return "", false, fmt.Errorf("remote YAML URL %q has no host", location)
+		return "", false, errors.New("remote YAML URL has no host")
 	}
 	if !strings.EqualFold(parsed.Hostname(), "gist.github.com") {
 		return "", false, nil
 	}
 
-	path := strings.Trim(parsed.Path, "/")
-	parts := strings.Split(path, "/")
-	if path == "" || len(parts) > 2 {
-		return "", false, fmt.Errorf("invalid Gist URL %q", location)
+	parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
+	gistID := parts[len(parts)-1]
+	if len(parts) > 2 || !gistIDPattern.MatchString(gistID) {
+		return "", false, errors.New("invalid Gist URL: it must end in a Gist ID")
 	}
-	return parts[len(parts)-1], true, nil
+	return gistID, true, nil
 }
 
-func (dl *DataLoader) fetchGistYAML(ctx context.Context, dataName, gistID, selectedFile string) ([]byte, error) {
+func (dl *DataLoader) fetchGistYAML(ctx context.Context, source remoteYAMLSource, gistID string) ([]byte, error) {
 	baseURL := dl.config.githubAPIBaseURL
 	if baseURL == "" {
 		baseURL = defaultGitHubAPIBaseURL
@@ -167,8 +192,8 @@ func (dl *DataLoader) fetchGistYAML(ctx context.Context, dataName, gistID, selec
 		filename string
 		file     gistFile
 	)
-	if selectedFile != "" {
-		filename = selectedFile
+	if source.Filename != "" {
+		filename = source.Filename
 		var exists bool
 		file, exists = gist.Files[filename]
 		if !exists {
@@ -179,10 +204,12 @@ func (dl *DataLoader) fetchGistYAML(ctx context.Context, dataName, gistID, selec
 		case 0:
 			return nil, fmt.Errorf("Gist %q has no files", gistID)
 		case 1:
-			for filename, file = range gist.Files {
+			for name := range gist.Files {
+				filename = name
 			}
+			file = gist.Files[filename]
 		default:
-			return nil, fmt.Errorf("Gist %q has multiple files; set READ_YAML_%s_FILE to select one", gistID, strings.ToUpper(dataName))
+			return nil, fmt.Errorf("Gist %q has multiple files; set %s_FILE to select one", gistID, source.EnvName)
 		}
 	}
 
@@ -202,21 +229,29 @@ func (dl *DataLoader) fetchGistYAML(ctx context.Context, dataName, gistID, selec
 func (dl *DataLoader) fetchRemoteYAML(ctx context.Context, location string) ([]byte, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, location, nil)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create YAML request for %q: %w", location, err)
+		return nil, errors.New("remote YAML location is not a valid URL")
 	}
 
 	resp, err := dl.client.httpClient.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("failed to fetch YAML from %q: %w", location, err)
+		// A *url.Error prints the request URL; its cause does not.
+		var urlErr *url.Error
+		if errors.As(err, &urlErr) {
+			err = urlErr.Err
+		}
+		return nil, fmt.Errorf("failed to fetch YAML: %w", err)
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
-		return nil, fmt.Errorf("failed to fetch YAML from %q: HTTP %s", location, resp.Status)
+		return nil, fmt.Errorf("failed to fetch YAML: HTTP %s", resp.Status)
 	}
-	contents, err := io.ReadAll(resp.Body)
+	contents, err := io.ReadAll(io.LimitReader(resp.Body, remoteYAMLMaxBytes+1))
 	if err != nil {
-		return nil, fmt.Errorf("failed to read YAML response from %q: %w", location, err)
+		return nil, fmt.Errorf("failed to read YAML response: %w", err)
+	}
+	if len(contents) > remoteYAMLMaxBytes {
+		return nil, fmt.Errorf("remote YAML response exceeds the limit of %d bytes", remoteYAMLMaxBytes)
 	}
 	return contents, nil
 }

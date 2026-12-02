@@ -29,6 +29,8 @@ jobs:
           MAX_STARRED_REPOS: 30
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISABLE_RSS: true
+          READ_YAML_ARTICLES: 3340c802dbd9cf19227d9a9ebc172652
+          READ_YAML_ARTICLES_FILE: index.yaml
 
       - name: Dry-run goreleaser application
         uses: goreleaser/goreleaser-action@v7
