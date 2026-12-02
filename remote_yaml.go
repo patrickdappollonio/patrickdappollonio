@@ -60,8 +60,8 @@ func remoteYAMLSourcesFromEnv(environ []string) (map[string]remoteYAMLSource, er
 	sources := make(map[string]remoteYAMLSource)
 	sourceNames := make(map[string]string)
 	for _, name := range names {
-		location := strings.TrimSpace(values[name])
-		if location == "" {
+		value := strings.TrimSpace(values[name])
+		if value == "" {
 			continue
 		}
 		if strings.HasSuffix(name, "_FILE") {
@@ -79,7 +79,7 @@ func remoteYAMLSourcesFromEnv(environ []string) (map[string]remoteYAMLSource, er
 		sourceNames[dataName] = name
 		sources[dataName] = remoteYAMLSource{
 			EnvName:  name,
-			Location: location,
+			Location: value,
 			Filename: strings.TrimSpace(values[name+"_FILE"]),
 		}
 	}
@@ -188,29 +188,9 @@ func (dl *DataLoader) fetchGistYAML(ctx context.Context, source remoteYAMLSource
 		return nil, fmt.Errorf("failed to fetch Gist %q: %w", gistID, err)
 	}
 
-	var (
-		filename string
-		file     gistFile
-	)
-	if source.Filename != "" {
-		filename = source.Filename
-		var exists bool
-		file, exists = gist.Files[filename]
-		if !exists {
-			return nil, fmt.Errorf("Gist %q does not contain file %q", gistID, filename)
-		}
-	} else {
-		switch len(gist.Files) {
-		case 0:
-			return nil, fmt.Errorf("Gist %q has no files", gistID)
-		case 1:
-			for name := range gist.Files {
-				filename = name
-			}
-			file = gist.Files[filename]
-		default:
-			return nil, fmt.Errorf("Gist %q has multiple files; set %s_FILE to select one", gistID, source.EnvName)
-		}
+	filename, file, err := pickGistFile(gistID, gist.Files, source)
+	if err != nil {
+		return nil, err
 	}
 
 	if !file.Truncated {
@@ -254,4 +234,24 @@ func (dl *DataLoader) fetchRemoteYAML(ctx context.Context, location string) ([]b
 		return nil, fmt.Errorf("remote YAML response exceeds the limit of %d bytes", remoteYAMLMaxBytes)
 	}
 	return contents, nil
+}
+
+func pickGistFile(gistID string, files map[string]gistFile, source remoteYAMLSource) (string, gistFile, error) {
+	if source.Filename != "" {
+		file, exists := files[source.Filename]
+		if !exists {
+			return "", gistFile{}, fmt.Errorf("Gist %q does not contain file %q", gistID, source.Filename)
+		}
+		return source.Filename, file, nil
+	}
+
+	switch len(files) {
+	case 0:
+		return "", gistFile{}, fmt.Errorf("Gist %q has no files", gistID)
+	case 1:
+		for filename, file := range files {
+			return filename, file, nil
+		}
+	}
+	return "", gistFile{}, fmt.Errorf("Gist %q has multiple files; set %s_FILE to select one", gistID, source.EnvName)
 }

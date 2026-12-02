@@ -552,3 +552,67 @@ func writeGistResponse(t *testing.T, w http.ResponseWriter, files map[string]any
 		t.Errorf("failed to encode Gist response: %v", err)
 	}
 }
+
+func TestPickGistFile(t *testing.T) {
+	first := gistFile{Content: "first: true"}
+	second := gistFile{Content: "second: true"}
+
+	tests := []struct {
+		name        string
+		files       map[string]gistFile
+		source      remoteYAMLSource
+		wantName    string
+		wantFile    gistFile
+		wantErrText string
+	}{
+		{
+			name:     "only file is used without a selector",
+			files:    map[string]gistFile{"first.yaml": first},
+			wantName: "first.yaml",
+			wantFile: first,
+		},
+		{
+			name:     "selector picks among several files",
+			files:    map[string]gistFile{"first.yaml": first, "second.yaml": second},
+			source:   remoteYAMLSource{Filename: "second.yaml"},
+			wantName: "second.yaml",
+			wantFile: second,
+		},
+		{
+			name:        "selector names a missing file",
+			files:       map[string]gistFile{"first.yaml": first},
+			source:      remoteYAMLSource{Filename: "other.yaml"},
+			wantErrText: `does not contain file "other.yaml"`,
+		},
+		{
+			name:        "no files",
+			files:       map[string]gistFile{},
+			wantErrText: "has no files",
+		},
+		{
+			name:        "several files without a selector",
+			files:       map[string]gistFile{"first.yaml": first, "second.yaml": second},
+			source:      remoteYAMLSource{EnvName: "READ_YAML_ARTICLES"},
+			wantErrText: "set READ_YAML_ARTICLES_FILE",
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			name, file, err := pickGistFile("abc123", tc.files, tc.source)
+
+			if tc.wantErrText != "" {
+				if err == nil || !strings.Contains(err.Error(), tc.wantErrText) {
+					t.Errorf("pickGistFile() error = %v, want text %q", err, tc.wantErrText)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("pickGistFile() returned unexpected error: %v", err)
+			}
+			if name != tc.wantName || file != tc.wantFile {
+				t.Errorf("pickGistFile() = %q, %+v, want %q, %+v", name, file, tc.wantName, tc.wantFile)
+			}
+		})
+	}
+}
