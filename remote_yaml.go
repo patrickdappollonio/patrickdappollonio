@@ -24,8 +24,8 @@ const (
 
 var gistIDPattern = regexp.MustCompile(`^[0-9a-fA-F]+$`)
 
-// remoteYAMLSource is one READ_YAML_<NAME> setting. Location can hold
-// credentials, so it never appears in an error message.
+// remoteYAMLSource is one READ_YAML_<NAME> setting. Its location can hold
+// credentials and never appears in an error message.
 type remoteYAMLSource struct {
 	EnvName  string
 	Location string
