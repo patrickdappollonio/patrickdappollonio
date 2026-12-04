@@ -323,6 +323,12 @@ export READ_YAML_ARTICLES_FILE="articles.yaml"
 
 Without `READ_YAML_ARTICLES_FILE`, generation stops when the Gist contains multiple files and reports that a file must be selected.
 
+A Gist ID or `gist.github.com` URL is read through the GitHub API with `GITHUB_TOKEN` when it is set. The token GitHub Actions issues to a workflow cannot read Gists, and the API answers `403 Resource not accessible by integration`. In a workflow, use the file's raw URL instead, which needs no token:
+
+```bash
+export READ_YAML_ARTICLES="https://gist.githubusercontent.com/<owner>/<gist-id>/raw/articles.yaml"
+```
+
 ### Template functions
 
 While limited, there are a few template functions available for you to use when writing your template. The following functions are available:
