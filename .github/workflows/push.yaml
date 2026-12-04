@@ -28,6 +28,8 @@ jobs:
           MAX_PULL_REQUESTS: 20
           MAX_STARRED_REPOS: 30
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISABLE_RSS: true
+          READ_YAML_ARTICLES: https://gist.githubusercontent.com/patrickdappollonio/3340c802dbd9cf19227d9a9ebc172652/raw/index.yaml
 
       - name: Dry-run goreleaser application
         uses: goreleaser/goreleaser-action@v7
