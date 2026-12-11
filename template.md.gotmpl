@@ -23,13 +23,13 @@ My personal favourite projects are :pushpin: pinned below!
 
 {{- end }}
 
-{{- with .Articles }}
+{{- with .Data.articles }}
 ### :books: Latest Blog Posts
 
 *(Some content might be written in Spanish)*
 
-{{ range . }}
-* [{{ .Title }}]({{ .Link }}?ref=github-profile) *(published on {{ .GoDate | formatDate }})*
+{{ range (take 5 .) }}
+* [{{ .title }}]({{ .url }}?ref=github-profile) *(published on {{ .published_at | formatDate }})*
 {{- end }}
 
 ... And several additional articles are available [on my blog](https://www.patrickdap.com/). Check it out!

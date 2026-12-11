@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: "0.1.23"
+  VERSION: "0.1.24"
   MAX_PULL_REQUESTS: 20
   MAX_STARRED_REPOS: 30
 
@@ -43,6 +43,8 @@ jobs:
           MAX_PULL_REQUESTS: ${{ env.MAX_PULL_REQUESTS }}
           MAX_STARRED_REPOS: ${{ env.MAX_STARRED_REPOS }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISABLE_RSS: true
+          READ_YAML_ARTICLES: https://gist.githubusercontent.com/patrickdappollonio/3340c802dbd9cf19227d9a9ebc172652/raw/index.yaml
 
       - name: Update README with latest information
         run: |
