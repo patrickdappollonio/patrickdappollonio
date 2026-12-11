@@ -62,10 +62,18 @@ type Config struct {
 	DisableStars     bool
 	DisableDataFiles bool
 	GitHubToken      string
+	githubAPIBaseURL string
+	remoteYAML       map[string]remoteYAMLSource
+	remoteYAMLErr    error
+	yamlTimeout      time.Duration
 }
 
 // Validate validates the configuration values
 func (c Config) Validate() error {
+	if !c.DisableDataFiles && c.remoteYAMLErr != nil {
+		return c.remoteYAMLErr
+	}
+
 	if c.Username == "" {
 		return ConfigError{Field: "Username", Value: c.Username, Err: errors.New("cannot be empty")}
 	}
@@ -99,6 +107,7 @@ func (c Config) Validate() error {
 
 // LoadConfig loads configuration from environment variables
 func LoadConfig() Config {
+	remoteYAML, remoteYAMLErr := remoteYAMLSourcesFromEnv(os.Environ())
 	return Config{
 		Username:         envdefault("GITHUB_USERNAME", "patrickdappollonio"),
 		RSSFeed:          envdefault("RSS_FEED", "https://www.patrickdap.com/index.xml"),
@@ -112,6 +121,9 @@ func LoadConfig() Config {
 		DisableStars:     envbooldefault("DISABLE_STARRED_REPOS", false),
 		DisableDataFiles: envbooldefault("DISABLE_DATA_FILES", false),
 		GitHubToken:      os.Getenv("GITHUB_TOKEN"),
+		githubAPIBaseURL: defaultGitHubAPIBaseURL,
+		remoteYAML:       remoteYAML,
+		remoteYAMLErr:    remoteYAMLErr,
 	}
 }
 
@@ -190,7 +202,7 @@ func (dl *DataLoader) LoadAdditionalData() (map[string]any, error) {
 	return additionalData, nil
 }
 
-// LoadAllData loads all data from GitHub API, RSS feeds, and local files
+// LoadAllData loads data from GitHub, RSS feeds, and YAML sources.
 func (dl *DataLoader) LoadAllData(ctx context.Context) (*TemplateData, error) {
 	var (
 		eg           = errgroup.Group{}
@@ -203,6 +215,9 @@ func (dl *DataLoader) LoadAllData(ctx context.Context) (*TemplateData, error) {
 	// Load additional data files
 	additionalData, err := dl.LoadAdditionalData()
 	if err != nil {
+		return nil, err
+	}
+	if err := dl.loadRemoteYAML(ctx, additionalData); err != nil {
 		return nil, err
 	}
 

@@ -14,6 +14,7 @@
     - [Contextual details](#contextual-details)
     - [PR Status images](#pr-status-images)
     - [Data files](#data-files)
+      - [Remote YAML data](#remote-yaml-data)
     - [Template functions](#template-functions)
     - [Scheduling updates](#scheduling-updates)
     - [Updating the app](#updating-the-app)
@@ -118,7 +119,9 @@ By default, the application receives all its configurations using environment va
 | `DISABLE_RSS`           | If true, disables the RSS feed from being shown                                                                                                                                                                                                                               | `false`                                |
 | `DISABLE_PULL_REQUESTS` | If true, disables the pull requests from being shown                                                                                                                                                                                                                          | `false`                                |
 | `DISABLE_STARRED_REPOS` | If true, disables the starred repositories from being shown, as well as the contributed organizations                                                                                                                                                                         | `false`                                |
-| `DISABLE_DATA_FILES`    | If true, disables the data files from being read                                                                                                                                                                                                                              | `false`                                |
+| `DISABLE_DATA_FILES`    | If true, disables local and remote YAML data                                                                                                                                                                                                                                  | `false`                                |
+| `READ_YAML_<NAME>`      | Loads remote YAML into `.Data.<name>` from an HTTP/HTTPS URL, a Gist URL, or a bare Gist ID                                                                                                                                                                                 | unset                                  |
+| `READ_YAML_<NAME>_FILE` | Selects a file by name when `READ_YAML_<NAME>` points to a multi-file Gist                                                                                                                                                                                                    | unset                                  |
 
 You can set these environment variables in the GitHub workflow. For example, to use Octocat's GitHub profile, note the `export GITHUB_USERNAME=octocat` line:
 
@@ -159,7 +162,7 @@ Like any Go template, all the information available to the template is stored un
 | `.ContributedOrgs` | `[]string`               | A list of organizations where the user has contributed code by sending Pull Requests to it, up to the maximum number specified in the configuration |
 | `.StarredRepos`    | `[]StarredRepo`          | A list of starred repositories by the user, up to the maximum number specified in the configuration                                                 |
 | `.Articles`        | `[]Article`              | A list of articles from the RSS feed, up to the maximum number specified in the configuration                                                       |
-| `.Data`            | `map[string]interface{}` | A map of string to any, containing all the data files loaded into the application                                                                   |
+| `.Data`            | `map[string]interface{}` | A map of string to any, containing the local data files and remote YAML documents loaded into the application                                       |
 
 
 The `PullRequest` struct has the following fields:
@@ -271,6 +274,59 @@ Then you can read this information by using the `.Data.links` key in your templa
 {{ range .Data.links }}
 - [{{ .name }}]({{ .url }})
 {{ end }}
+```
+
+#### Remote YAML data
+
+Set `READ_YAML_<NAME>` to load YAML from an HTTP or HTTPS URL, a Gist URL, or a bare Gist ID. The name is normalized to lowercase. For example, `READ_YAML_ARTICLES` exposes its document as `.Data.articles`, and `READ_YAML_MY_LINKS` uses `.Data.my_links`.
+
+A `READ_YAML_<NAME>` or `READ_YAML_<NAME>_FILE` variable with an empty value is ignored.
+
+Names that differ only by letter case conflict because they normalize to the same lowercase name. For example, setting both `READ_YAML_ARTICLES` and `READ_YAML_articles` stops generation with a configuration error. A name cannot end in `_FILE`; that suffix is reserved for Gist file selection. Every `READ_YAML_<NAME>_FILE` selector requires a non-empty `READ_YAML_<NAME>` setting, and an orphan selector stops generation with a configuration error.
+
+Remote documents share `.Data` with local YAML files and can contain any YAML structure. Generation stops if a remote name matches an existing local data name; the local value is not replaced. Setting `DISABLE_DATA_FILES=true` disables both local and remote YAML, including the checks on `READ_YAML_*` variables described above.
+
+For example, this setting downloads YAML from a web page:
+
+```bash
+export READ_YAML_ARTICLES="https://example.com/articles.yaml"
+```
+
+Given this response:
+
+```yaml
+- title: Example article
+  url: https://example.com/post/example-article/
+  published_at: 2026-04-13T00:16:37.000Z
+```
+
+A template can read the document with:
+
+```handlebars
+{{ range (take 5 .Data.articles) }}
+- [{{ .title }}]({{ .url }}) (published on {{ .published_at | formatDate }})
+{{ end }}
+```
+
+An unquoted YAML timestamp such as `published_at` above is decoded as a time value, not as text. Pass it to `formatDate` or `formatDateTime` to display it.
+
+The response is decoded as YAML regardless of its `Content-Type`. A non-success HTTP status, malformed YAML, or an empty document stops generation; malformed YAML errors include `cannot decode yaml`. Each source must answer within 30 seconds and its document cannot exceed 10 MiB. Error messages identify a source by its data name instead of the URL you configured, so a credential in that URL is not printed; a network failure can still name the host.
+
+For a public or secret Gist, use either its bare ID or a URL such as `https://gist.github.com/<owner>/<gist-id>`. A Gist ID contains only hexadecimal characters; any other value without a scheme is rejected. A secret Gist is readable by anyone who knows its ID, so it is not suitable for private data.
+
+A Gist with one file uses that file automatically. For a Gist with multiple files, select the exact filename with `READ_YAML_<NAME>_FILE`:
+
+```bash
+export READ_YAML_ARTICLES="GIST_ID"
+export READ_YAML_ARTICLES_FILE="articles.yaml"
+```
+
+Without `READ_YAML_ARTICLES_FILE`, generation stops when the Gist contains multiple files and reports that a file must be selected.
+
+A Gist ID or `gist.github.com` URL is read through the GitHub API with `GITHUB_TOKEN` when it is set. The token GitHub Actions issues to a workflow cannot read Gists, and the API answers `403 Resource not accessible by integration`. In a workflow, use the file's raw URL instead, which needs no token:
+
+```bash
+export READ_YAML_ARTICLES="https://gist.githubusercontent.com/<owner>/<gist-id>/raw/articles.yaml"
 ```
 
 ### Template functions
