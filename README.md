@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  253 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9K :star:  |
-|  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  75 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  445 :star:  |
-|  [google/anneal](https://github.com/google/anneal)  |  4.6K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  17.8K :star:  |
-|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.1K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  553 :star:  |
-|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  7.3K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  4.8K :star:  |
-|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  62.7K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  302 :star:  |
-|  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  16.6K :star:  |  [openchoreo/openchoreo](https://github.com/openchoreo/openchoreo)  |  2K :star:  |
-|  [morajabi/poo](https://github.com/morajabi/poo)  |  697 :star:  |  [ivankovic/omnidiff](https://github.com/ivankovic/omnidiff)  |  1.6K :star:  |
-|  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |  [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea)  |  14.5K :star:  |
+|  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |
+|  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  277 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9K :star:  |
+|  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  75 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  448 :star:  |
+|  [google/anneal](https://github.com/google/anneal)  |  4.6K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  17.9K :star:  |
+|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.2K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  565 :star:  |
+|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  7.4K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  4.9K :star:  |
+|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  63.4K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  302 :star:  |
+|  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  16.7K :star:  |  [openchoreo/openchoreo](https://github.com/openchoreo/openchoreo)  |  2K :star:  |
+|  [morajabi/poo](https://github.com/morajabi/poo)  |  710 :star:  |  [ivankovic/omnidiff](https://github.com/ivankovic/omnidiff)  |  1.6K :star:  |
+|  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |  [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea)  |  14.7K :star:  |
 |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  26 :star:  |  [zenbu-labs/terminal-code](https://github.com/zenbu-labs/terminal-code)  |  2.3K :star:  |
 |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |  [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer)  |  9.1K :star:  |
-|  [superultrainc/pods](https://github.com/superultrainc/pods)  |  424 :star:  |  [anomalyco/hex](https://github.com/anomalyco/hex)  |  10.6K :star:  |
-|  [Zabaca/peat](https://github.com/Zabaca/peat)  |  221 :star:  |  [firezone/sanstun](https://github.com/firezone/sanstun)  |  110 :star:  |
-|  [ronykax/skills](https://github.com/ronykax/skills)  |  427 :star:  |  [heydamir/unslop](https://github.com/heydamir/unslop)  |  29.9K :star:  |
-|  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |  [gr8rstudio/gr8r-studio](https://github.com/gr8rstudio/gr8r-studio)  |  2.3K :star:  |
+|  [superultrainc/pods](https://github.com/superultrainc/pods)  |  426 :star:  |  [anomalyco/hex](https://github.com/anomalyco/hex)  |  10.6K :star:  |
+|  [Zabaca/peat](https://github.com/Zabaca/peat)  |  223 :star:  |  [firezone/sanstun](https://github.com/firezone/sanstun)  |  110 :star:  |
+|  [ronykax/skills](https://github.com/ronykax/skills)  |  428 :star:  |  [heydamir/unslop](https://github.com/heydamir/unslop)  |  30.2K :star:  |
 
-<sup><sub>Last updated: December 13, 2026 at 22:16:05 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 14, 2026 at 15:25:39 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
