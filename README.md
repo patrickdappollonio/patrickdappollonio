@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  4.6K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  435 :star:  |
-|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  25.1K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  227 :star:  |
-|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  12.6K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  431 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  75 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  4.10K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  435 :star:  |
+|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  26.7K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  227 :star:  |
+|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  12.9K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  430 :star:  |
 |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |
-|  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  297 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.1K :star:  |
-|  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  450 :star:  |
+|  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  298 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.1K :star:  |
+|  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  452 :star:  |
 |  [google/anneal](https://github.com/google/anneal)  |  4.7K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  18.3K :star:  |
-|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.4K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  638 :star:  |
-|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  7.6K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  4.10K :star:  |
-|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  65.4K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  303 :star:  |
+|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.5K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  638 :star:  |
+|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  7.7K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5K :star:  |
+|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  65.5K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  303 :star:  |
 |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  17.3K :star:  |  [openchoreo/openchoreo](https://github.com/openchoreo/openchoreo)  |  2.1K :star:  |
-|  [morajabi/poo](https://github.com/morajabi/poo)  |  737 :star:  |  [ivankovic/omnidiff](https://github.com/ivankovic/omnidiff)  |  1.6K :star:  |
-|  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |  [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea)  |  15.3K :star:  |
+|  [morajabi/poo](https://github.com/morajabi/poo)  |  739 :star:  |  [ivankovic/omnidiff](https://github.com/ivankovic/omnidiff)  |  1.6K :star:  |
+|  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |  [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea)  |  15.4K :star:  |
 |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |  [zenbu-labs/terminal-code](https://github.com/zenbu-labs/terminal-code)  |  2.3K :star:  |
-|  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |  [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer)  |  9.4K :star:  |
 
-<sup><sub>Last updated: December 17, 2026 at 15:17:01 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 17, 2026 at 22:58:26 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
