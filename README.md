@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  308 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
-|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  5.5K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  435 :star:  |
-|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  29.7K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  227 :star:  |
-|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  13.3K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  430 :star:  |
+|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  7.8K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  764 :star:  |
+|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  10.5K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
+|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  7.5K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  433 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  5.7K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  435 :star:  |
+|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  30.5K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  227 :star:  |
+|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  13.4K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  430 :star:  |
 |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |
 |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  300 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.2K :star:  |
-|  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  455 :star:  |
+|  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  456 :star:  |
 |  [google/anneal](https://github.com/google/anneal)  |  4.7K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  18.4K :star:  |
-|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.5K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  641 :star:  |
-|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  7.9K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5K :star:  |
-|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  65.8K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  304 :star:  |
+|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.5K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  642 :star:  |
+|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  7.9K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5.1K :star:  |
+|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  65.9K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  304 :star:  |
 |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  17.4K :star:  |  [openriti-platform/openriti](https://github.com/openriti-platform/openriti)  |  2.1K :star:  |
-|  [morajabi/poo](https://github.com/morajabi/poo)  |  755 :star:  |  [ivankovic/omnidiff](https://github.com/ivankovic/omnidiff)  |  1.6K :star:  |
-|  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |  [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea)  |  15.6K :star:  |
-|  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |  [zenbu-labs/terminal-code](https://github.com/zenbu-labs/terminal-code)  |  2.3K :star:  |
 
-<sup><sub>Last updated: December 18, 2026 at 12:23:49 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 18, 2026 at 18:20:18 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
