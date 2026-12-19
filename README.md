@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  7.8K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  770 :star:  |
-|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  10.6K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
-|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  10.6K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  475 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
-|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  5.7K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  435 :star:  |
-|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  31.1K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  227 :star:  |
-|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  13.5K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  430 :star:  |
+|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  7.9K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  775 :star:  |
+|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  10.8K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
+|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  14.3K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  527 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  5.9K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  435 :star:  |
+|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  31.9K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  230 :star:  |
+|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  13.6K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  429 :star:  |
 |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |
 |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  300 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.2K :star:  |
 |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  456 :star:  |
 |  [google/anneal](https://github.com/google/anneal)  |  4.7K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  18.4K :star:  |
-|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.5K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  642 :star:  |
+|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.5K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  646 :star:  |
 |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  7.9K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5.1K :star:  |
-|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  65.10K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  304 :star:  |
+|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  66.1K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  304 :star:  |
 |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  17.5K :star:  |  [openriti-platform/openriti](https://github.com/openriti-platform/openriti)  |  2.1K :star:  |
 
-<sup><sub>Last updated: December 18, 2026 at 22:54:48 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 19, 2026 at 04:51:53 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
