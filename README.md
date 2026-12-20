@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  7.10K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  782 :star:  |
-|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  11.1K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
-|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  20.6K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  620 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  8K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  782 :star:  |
+|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  11.2K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
+|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  21.5K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  676 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
 |  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  6.2K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  436 :star:  |
-|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  33.7K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  231 :star:  |
+|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  34.1K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  231 :star:  |
 |  [rokartur/rscode](https://github.com/rokartur/rscode)  |  13.8K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  429 :star:  |
 |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |
 |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  301 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.2K :star:  |
 |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  457 :star:  |
-|  [google/anneal](https://github.com/google/anneal)  |  4.7K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  18.5K :star:  |
+|  [google/anneal](https://github.com/google/anneal)  |  4.8K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  18.5K :star:  |
 |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.5K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  646 :star:  |
 |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5.1K :star:  |
-|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  66.4K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  304 :star:  |
+|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  66.5K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  304 :star:  |
 |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  17.6K :star:  |  [openriti-platform/openriti](https://github.com/openriti-platform/openriti)  |  2.1K :star:  |
 
-<sup><sub>Last updated: December 19, 2026 at 17:46:03 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 19, 2026 at 22:42:44 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
