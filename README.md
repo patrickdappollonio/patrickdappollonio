@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  8.1K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  788 :star:  |
-|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  11.3K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
-|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  22.8K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  714 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
-|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  6.4K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  436 :star:  |
-|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  34.8K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  231 :star:  |
-|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  13.9K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  429 :star:  |
+|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  8.1K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  789 :star:  |
+|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  11.5K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
+|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  24.5K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  756 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  6.5K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  437 :star:  |
+|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  35.6K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  231 :star:  |
+|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  14.1K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  430 :star:  |
 |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |
-|  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  302 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.2K :star:  |
+|  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  307 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.2K :star:  |
 |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  457 :star:  |
 |  [google/anneal](https://github.com/google/anneal)  |  4.8K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  18.5K :star:  |
-|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.5K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  649 :star:  |
-|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5.1K :star:  |
-|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  66.6K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  304 :star:  |
+|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.5K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  652 :star:  |
+|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.1K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5.1K :star:  |
+|  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  66.7K :star:  |  [PDG-Global/rVPN-core](https://github.com/PDG-Global/rVPN-core)  |  305 :star:  |
 |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  17.7K :star:  |  [openriti-platform/openriti](https://github.com/openriti-platform/openriti)  |  2.1K :star:  |
 
-<sup><sub>Last updated: December 20, 2026 at 04:55:02 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 20, 2026 at 11:50:43 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
