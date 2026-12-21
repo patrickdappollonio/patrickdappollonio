@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  37 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  67.1K :star:  |
-|  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  513 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  17.8K :star:  |
-|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  8.3K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  797 :star:  |
-|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  12.1K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
-|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  27.8K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  810 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
-|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  6.8K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  437 :star:  |
-|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  37.5K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  231 :star:  |
-|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  14.3K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  432 :star:  |
+|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  161 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  67.3K :star:  |
+|  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  539 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  17.9K :star:  |
+|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  8.3K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  800 :star:  |
+|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  12.4K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
+|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  29.2K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  27 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  823 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  7K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  437 :star:  |
+|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  38.3K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  232 :star:  |
+|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  14.5K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  432 :star:  |
 |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |
-|  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  308 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.2K :star:  |
+|  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  309 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.2K :star:  |
 |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  458 :star:  |
 |  [google/anneal](https://github.com/google/anneal)  |  4.8K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  18.6K :star:  |
-|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.6K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  654 :star:  |
-|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.1K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5.2K :star:  |
+|  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.6K :star:  |  [scosman/Biscotti](https://github.com/scosman/Biscotti)  |  655 :star:  |
+|  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.2K :star:  |  [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt)  |  5.2K :star:  |
 
-<sup><sub>Last updated: December 21, 2026 at 06:40:45 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 21, 2026 at 15:48:32 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
