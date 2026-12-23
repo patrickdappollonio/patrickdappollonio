@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [darlinghq/darling](https://github.com/darlinghq/darling)  |  14.1K :star:  |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.8K :star:  |
-|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  554 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.3K :star:  |
-|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  296 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  67.10K :star:  |
-|  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  601 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  18.1K :star:  |
-|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  8.5K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  807 :star:  |
-|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  13.4K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
-|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  31.7K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  28 :star:  |
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  843 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
-|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  7.5K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  439 :star:  |
-|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  40.5K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  233 :star:  |
-|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  15K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  434 :star:  |
+|  [darlinghq/darling](https://github.com/darlinghq/darling)  |  14.1K :star:  |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  1.10K :star:  |
+|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  592 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.3K :star:  |
+|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  338 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  68.3K :star:  |
+|  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  615 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  18.1K :star:  |
+|  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  8.6K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  808 :star:  |
+|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  13.6K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
+|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  32.1K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  28 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  849 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  7.7K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  440 :star:  |
+|  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  41.3K :star:  |  [Zabaca/peat](https://github.com/Zabaca/peat)  |  233 :star:  |
+|  [rokartur/rscode](https://github.com/rokartur/rscode)  |  15.3K :star:  |  [ronykax/skills](https://github.com/ronykax/skills)  |  434 :star:  |
 |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |  [stamparm/ipsum](https://github.com/stamparm/ipsum)  |  2.5K :star:  |
 |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  314 :star:  |  [agent-substrate/substrate](https://github.com/agent-substrate/substrate)  |  9.2K :star:  |
 |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |  [leostera/git-twig](https://github.com/leostera/git-twig)  |  458 :star:  |
 |  [google/anneal](https://github.com/google/anneal)  |  4.8K :star:  |  [libracoder/kiri](https://github.com/libracoder/kiri)  |  18.8K :star:  |
 
-<sup><sub>Last updated: December 22, 2026 at 23:50:39 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 23, 2026 at 10:30:02 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
