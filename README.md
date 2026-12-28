@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [Gentleman-Programming/gentle-s...](https://github.com/Gentleman-Programming/gentle-shell-gpui)  |  861 :star:  |  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  9.3K :star:  |
-|  [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote)  |  19.1K :star:  |  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  45.9K :star:  |
-|  [outprinted/outprinted](https://github.com/outprinted/outprinted)  |  11 :star:  |  [rokartur/rscode](https://github.com/rokartur/rscode)  |  16.6K :star:  |
-|  [sidwebworks/nit](https://github.com/sidwebworks/nit)  |  410 :star:  |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |
-|  [ombrine/ombrine](https://github.com/ombrine/ombrine)  |  142 :star:  |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  333 :star:  |
+|  [Gentleman-Programming/gentle-s...](https://github.com/Gentleman-Programming/gentle-shell-gpui)  |  865 :star:  |  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  9.4K :star:  |
+|  [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote)  |  19.2K :star:  |  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  46.1K :star:  |
+|  [outprinted/outprinted](https://github.com/outprinted/outprinted)  |  11 :star:  |  [rokartur/rscode](https://github.com/rokartur/rscode)  |  16.7K :star:  |
+|  [sidwebworks/nit](https://github.com/sidwebworks/nit)  |  413 :star:  |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |
+|  [ombrine/ombrine](https://github.com/ombrine/ombrine)  |  142 :star:  |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  339 :star:  |
 |  [Wox-launcher/Wox](https://github.com/Wox-launcher/Wox)  |  27.9K :star:  |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |
-|  [manurueda/dardo](https://github.com/manurueda/dardo)  |  207 :star:  |  [google/anneal](https://github.com/google/anneal)  |  4.9K :star:  |
+|  [manurueda/dardo](https://github.com/manurueda/dardo)  |  209 :star:  |  [google/anneal](https://github.com/google/anneal)  |  4.9K :star:  |
 |  [darlinghq/darling](https://github.com/darlinghq/darling)  |  14.1K :star:  |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  4.3K :star:  |
-|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  892 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.7K :star:  |
-|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  419 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  70.7K :star:  |
+|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  895 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.7K :star:  |
+|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  420 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  70.8K :star:  |
 |  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  673 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  18.6K :star:  |
 |  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  9.1K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  819 :star:  |
-|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  15K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
-|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  33.10K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  28 :star:  |
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  881 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  15.1K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
+|  [anthropics/rattle](https://github.com/anthropics/rattle)  |  34K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  28 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  882 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
 
-<sup><sub>Last updated: December 28, 2026 at 07:08:48 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 28, 2026 at 11:06:44 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
