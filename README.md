@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote)  |  18.3K :star:  |  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  45.3K :star:  |
+|  [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote)  |  18.4K :star:  |  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  45.4K :star:  |
 |  [outprinted/outprinted](https://github.com/outprinted/outprinted)  |  10 :star:  |  [rokartur/rscode](https://github.com/rokartur/rscode)  |  16.5K :star:  |
 |  [sidwebworks/nit](https://github.com/sidwebworks/nit)  |  403 :star:  |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |
-|  [ombrine/ombrine](https://github.com/ombrine/ombrine)  |  140 :star:  |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  324 :star:  |
+|  [ombrine/ombrine](https://github.com/ombrine/ombrine)  |  140 :star:  |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  326 :star:  |
 |  [Wox-launcher/Wox](https://github.com/Wox-launcher/Wox)  |  27.9K :star:  |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |
-|  [manurueda/dardo](https://github.com/manurueda/dardo)  |  203 :star:  |  [google/anneal](https://github.com/google/anneal)  |  4.9K :star:  |
-|  [darlinghq/darling](https://github.com/darlinghq/darling)  |  14.1K :star:  |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  4K :star:  |
-|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  872 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.7K :star:  |
-|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  414 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  70.3K :star:  |
-|  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  671 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  18.5K :star:  |
+|  [manurueda/dardo](https://github.com/manurueda/dardo)  |  205 :star:  |  [google/anneal](https://github.com/google/anneal)  |  4.9K :star:  |
+|  [darlinghq/darling](https://github.com/darlinghq/darling)  |  14.1K :star:  |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  4.1K :star:  |
+|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  878 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.7K :star:  |
+|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  416 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  70.4K :star:  |
+|  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  672 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  18.6K :star:  |
 |  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  9K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  818 :star:  |
 |  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  14.9K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
 |  [anthropics/rattle](https://github.com/anthropics/rattle)  |  33.8K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  28 :star:  |
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  876 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
-|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  9.1K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  455 :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  878 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  9.2K :star:  |  [superultrainc/pods](https://github.com/superultrainc/pods)  |  455 :star:  |
 
-<sup><sub>Last updated: December 27, 2026 at 15:05:47 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 27, 2026 at 19:17:37 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
