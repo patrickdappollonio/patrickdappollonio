@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [Gentleman-Programming/gentle-s...](https://github.com/Gentleman-Programming/gentle-shell-gpui)  |  881 :star:  |  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  9.7K :star:  |
-|  [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote)  |  19.9K :star:  |  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  46.8K :star:  |
+|  [Gentleman-Programming/gentle-s...](https://github.com/Gentleman-Programming/gentle-shell-gpui)  |  884 :star:  |  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  9.7K :star:  |
+|  [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote)  |  19.9K :star:  |  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  46.9K :star:  |
 |  [outprinted/outprinted](https://github.com/outprinted/outprinted)  |  11 :star:  |  [rokartur/rscode](https://github.com/rokartur/rscode)  |  16.9K :star:  |
-|  [sidwebworks/nit](https://github.com/sidwebworks/nit)  |  416 :star:  |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.5K :star:  |
-|  [ombrine/ombrine](https://github.com/ombrine/ombrine)  |  145 :star:  |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  349 :star:  |
+|  [sidwebworks/nit](https://github.com/sidwebworks/nit)  |  418 :star:  |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.6K :star:  |
+|  [ombrine/ombrine](https://github.com/ombrine/ombrine)  |  145 :star:  |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  350 :star:  |
 |  [Wox-launcher/Wox](https://github.com/Wox-launcher/Wox)  |  27.9K :star:  |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |
-|  [manurueda/dardo](https://github.com/manurueda/dardo)  |  217 :star:  |  [google/anneal](https://github.com/google/anneal)  |  4.9K :star:  |
+|  [manurueda/dardo](https://github.com/manurueda/dardo)  |  216 :star:  |  [google/anneal](https://github.com/google/anneal)  |  4.9K :star:  |
 |  [darlinghq/darling](https://github.com/darlinghq/darling)  |  14.1K :star:  |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  4.5K :star:  |
-|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  920 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.9K :star:  |
-|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  425 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  71.3K :star:  |
-|  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  677 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  18.7K :star:  |
+|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  924 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  8.9K :star:  |
+|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  426 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  71.4K :star:  |
+|  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  680 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  18.7K :star:  |
 |  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  9.2K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  836 :star:  |
 |  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  15.3K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
 |  [anthropics/rattle](https://github.com/anthropics/rattle)  |  34.3K :star:  |  [charmbracelet/cvt](https://github.com/charmbracelet/cvt)  |  29 :star:  |
-|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  887 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
+|  [marcoarment/flame](https://github.com/marcoarment/flame)  |  889 :star:  |  [beego/beego](https://github.com/beego/beego)  |  32.5K :star:  |
 
-<sup><sub>Last updated: December 29, 2026 at 11:06:54 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: December 29, 2026 at 15:06:18 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
