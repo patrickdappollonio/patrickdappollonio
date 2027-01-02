@@ -57,21 +57,21 @@ My personal favourite projects are :pushpin: pinned below!
 
 | Repository | Stars | Repository | Stars |
 |------------|-------|------------|-------|
-|  [shiolabs/nami](https://github.com/shiolabs/nami)  |  381 :star:  |  [anthropics/rattle](https://github.com/anthropics/rattle)  |  34.8K :star:  |
+|  [jondot/cargo-faster](https://github.com/jondot/cargo-faster)  |  2 :star:  |  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  15.6K :star:  |
+|  [shiolabs/nami](https://github.com/shiolabs/nami)  |  381 :star:  |  [anthropics/rattle](https://github.com/anthropics/rattle)  |  34.9K :star:  |
 |  [saltcod/notable](https://github.com/saltcod/notable)  |  29 :star:  |  [marcoarment/flame](https://github.com/marcoarment/flame)  |  896 :star:  |
-|  [Gentleman-Programming/gentle-s...](https://github.com/Gentleman-Programming/gentle-shell-gpui)  |  908 :star:  |  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  10.3K :star:  |
-|  [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote)  |  21.1K :star:  |  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  48.7K :star:  |
-|  [outprinted/outprinted](https://github.com/outprinted/outprinted)  |  106 :star:  |  [rokartur/rscode](https://github.com/rokartur/rscode)  |  17.4K :star:  |
-|  [sidwebworks/nit](https://github.com/sidwebworks/nit)  |  421 :star:  |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.6K :star:  |
-|  [ombrine/ombrine](https://github.com/ombrine/ombrine)  |  200 :star:  |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  371 :star:  |
+|  [Gentleman-Programming/gentle-s...](https://github.com/Gentleman-Programming/gentle-shell-gpui)  |  910 :star:  |  [saadkamal/opensky](https://github.com/saadkamal/opensky)  |  10.3K :star:  |
+|  [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote)  |  21.2K :star:  |  [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)  |  48.8K :star:  |
+|  [outprinted/outprinted](https://github.com/outprinted/outprinted)  |  107 :star:  |  [rokartur/rscode](https://github.com/rokartur/rscode)  |  17.4K :star:  |
+|  [sidwebworks/nit](https://github.com/sidwebworks/nit)  |  423 :star:  |  [TheAssassin/AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)  |  8.6K :star:  |
+|  [ombrine/ombrine](https://github.com/ombrine/ombrine)  |  203 :star:  |  [Azzurriii/egron](https://github.com/Azzurriii/egron)  |  372 :star:  |
 |  [Wox-launcher/Wox](https://github.com/Wox-launcher/Wox)  |  27.9K :star:  |  [rseclinux/ouma](https://github.com/rseclinux/ouma)  |  76 :star:  |
-|  [manurueda/dardo](https://github.com/manurueda/dardo)  |  237 :star:  |  [google/anneal](https://github.com/google/anneal)  |  4.9K :star:  |
-|  [darlinghq/darling](https://github.com/darlinghq/darling)  |  14.1K :star:  |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  4.8K :star:  |
-|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  972 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  9.1K :star:  |
-|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  432 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  72.8K :star:  |
+|  [manurueda/dardo](https://github.com/manurueda/dardo)  |  240 :star:  |  [google/anneal](https://github.com/google/anneal)  |  4.9K :star:  |
+|  [darlinghq/darling](https://github.com/darlinghq/darling)  |  14.1K :star:  |  [NVlabs/nanolize](https://github.com/NVlabs/nanolize)  |  4.9K :star:  |
+|  [n8n-io/werk](https://github.com/n8n-io/werk)  |  976 :star:  |  [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)  |  9.1K :star:  |
+|  [Immortal-Protocols/VioletOS](https://github.com/Immortal-Protocols/VioletOS)  |  432 :star:  |  [Niko1221/Strata](https://github.com/Niko1221/Strata)  |  72.9K :star:  |
 |  [lucid-softworks/lumen](https://github.com/lucid-softworks/lumen)  |  689 :star:  |  [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)  |  19.1K :star:  |
 |  [zed-industries/gpui](https://github.com/zed-industries/gpui)  |  9.5K :star:  |  [morajabi/poo](https://github.com/morajabi/poo)  |  840 :star:  |
-|  [fastrepl/anarlog](https://github.com/fastrepl/anarlog)  |  15.6K :star:  |  [eugene1g/agent-safehouse](https://github.com/eugene1g/agent-safehouse)  |  2.2K :star:  |
 
-<sup><sub>Last updated: January 01, 2027 at 15:05:41 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
+<sup><sub>Last updated: January 01, 2027 at 19:14:34 EST. The content here updates twice daily or when manually triggered. Want this? [**Check how to do it here!**](./HOWTO.md)</sup></sub>
 
